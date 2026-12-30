@@ -31,6 +31,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from src.baseline import parse_with_baseline
+from src.fuzzy import fuzzy_contains
 from src.overpass import OverpassClient
 from src.parser import LLMParser, apply_clarification_answer
 from src.schema import OperationResult, ParsedQuery, PlaceResult
@@ -84,12 +85,12 @@ def _filter_items(items: list[PlaceResult], search_text: str, hide_unnamed: bool
     if hide_unnamed:
         out = [p for p in out if p.name != "(unnamed)"]
     if search_text.strip():
-        needle = search_text.strip().lower()
+        needle = search_text.strip()
         out = [
             p for p in out
-            if needle in p.name.lower()
-            or needle in p.city_or_district.lower()
-            or needle in p.state.lower()
+            if fuzzy_contains(needle, p.name)
+            or fuzzy_contains(needle, p.city_or_district)
+            or fuzzy_contains(needle, p.state)
         ]
     return out
 
@@ -125,13 +126,17 @@ def render_map(
     lons = [p.lon for p in items]
     center = [sum(lats) / len(lats), sum(lons) / len(lons)]
 
-    tiles = "OpenStreetMap" if map_style == "OpenStreetMap" else "CartoDB positron"
-    m = folium.Map(
-        location=center,
-        zoom_start=12,
-        tiles=tiles,
-        attr="© OpenStreetMap contributors",
-    )
+    if map_style == "OpenStreetMap":
+        m = folium.Map(location=center, zoom_start=12, tiles="OpenStreetMap", attr="© OpenStreetMap contributors")
+    elif map_style == "Light (CartoDB Positron)":
+        m = folium.Map(location=center, zoom_start=12, tiles="CartoDB positron", attr="© OpenStreetMap contributors")
+    else:
+        m = folium.Map(
+            location=center,
+            zoom_start=12,
+            tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+            attr="Tiles © Esri — © OpenStreetMap contributors",
+        )
 
     # Optional radius ring for nearby queries
     if parsed is not None and parsed.operation == "nearby" and parsed.distance_km:
@@ -198,7 +203,7 @@ with st.sidebar:
 
     st.divider()
     st.subheader("Map Display")
-    map_style = st.selectbox("Map style", ["OpenStreetMap", "Light (CartoDB Positron)"], index=0)
+    map_style = st.selectbox("Map style", ["OpenStreetMap", "Light (CartoDB Positron)", "Satellite (Esri)"], index=0)
     use_cluster = st.checkbox("Cluster nearby pins", value=True)
     show_heatmap = st.checkbox("Show density heatmap", value=False)
     hide_unnamed = st.checkbox("Hide unnamed places", value=False)

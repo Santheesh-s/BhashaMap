@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 from typing import Optional
 
+from src.fuzzy import fuzzy_correct_place, fuzzy_correct_target
 from src.schema import ParsedQuery
 
 # Keyword tables ordered carefully (most specific first)
@@ -108,6 +109,11 @@ def _extract_target(text: str) -> str:
     for target, kws in TARGET_KEYWORDS:
         if any(kw in lower for kw in kws):
             return target
+    # Fuzzy fallback for misspelled target words (e.g., "hosptial", "pharmcy", "schol")
+    for word in re.findall(r"[a-zA-Z]{4,}", lower):
+        corrected = fuzzy_correct_target(word, cutoff=0.78)
+        if corrected != word:
+            return corrected
     return "hospital"
 
 
@@ -199,10 +205,10 @@ def parse_with_baseline(question: str) -> ParsedQuery:
 
     return ParsedQuery(
         operation=op,  # type: ignore[arg-type]
-        target=target,  # type: ignore[arg-type]
+        target=fuzzy_correct_target(target),  # type: ignore[arg-type]
         reference_type=ref_type,  # type: ignore[arg-type]
-        reference_name=ref_name,
-        district=district_hint,
+        reference_name=fuzzy_correct_place(ref_name),
+        district=fuzzy_correct_place(district_hint) if district_hint else None,
         state=None,
         distance_km=dist,
         qualifier=qualifier,

@@ -16,6 +16,7 @@ from dotenv import load_dotenv
 from pydantic import ValidationError
 
 from src.baseline import _extract_qualifier, detect_language_style, extract_distance_km
+from src.fuzzy import fuzzy_correct_place, fuzzy_correct_target
 from src.schema import ParsedQuery
 
 load_dotenv()
@@ -100,9 +101,18 @@ def _missing_scope_question(lang: str, river_name: str) -> str:
 
 
 def apply_safety_rules(parsed: ParsedQuery, user_question: str) -> ParsedQuery:
-    """Deterministic post-check so missing distance and qualifiers are handled reliably."""
+    """Deterministic post-check so missing distance, qualifiers, and typos are handled reliably."""
     lang = detect_language_style(user_question)
     data = parsed.model_dump()
+
+    # Fuzzy typo correction for targets and known Indian places/districts/states
+    data["target"] = fuzzy_correct_target(data["target"])
+    if data.get("reference_type") == "area" and data.get("reference_name"):
+        data["reference_name"] = fuzzy_correct_place(data["reference_name"])
+    if data.get("district"):
+        data["district"] = fuzzy_correct_place(data["district"])
+    if data.get("state"):
+        data["state"] = fuzzy_correct_place(data["state"])
 
     if not data.get("qualifier"):
         detected_qual = _extract_qualifier(user_question)

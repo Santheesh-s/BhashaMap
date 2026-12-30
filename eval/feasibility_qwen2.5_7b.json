@@ -1,0 +1,402 @@
+{
+  "model": "qwen2.5:7b",
+  "by_lang": {
+    "English": {
+      "total": 4,
+      "valid_json": 4,
+      "op_ok": 4,
+      "target_ok": 4,
+      "ref_ok": 2,
+      "clar_ok": 3,
+      "all_ok": 1
+    },
+    "Tamil": {
+      "total": 4,
+      "valid_json": 3,
+      "op_ok": 3,
+      "target_ok": 3,
+      "ref_ok": 2,
+      "clar_ok": 2,
+      "all_ok": 1
+    },
+    "Tanglish": {
+      "total": 4,
+      "valid_json": 4,
+      "op_ok": 2,
+      "target_ok": 4,
+      "ref_ok": 3,
+      "clar_ok": 4,
+      "all_ok": 2
+    },
+    "Hindi": {
+      "total": 4,
+      "valid_json": 4,
+      "op_ok": 3,
+      "target_ok": 4,
+      "ref_ok": 2,
+      "clar_ok": 4,
+      "all_ok": 2
+    },
+    "Hinglish": {
+      "total": 4,
+      "valid_json": 4,
+      "op_ok": 4,
+      "target_ok": 4,
+      "ref_ok": 3,
+      "clar_ok": 3,
+      "all_ok": 2
+    }
+  },
+  "results": [
+    {
+      "id": "en1",
+      "lang": "English",
+      "question": "Show hospitals inside Erode district",
+      "elapsed_s": 19.3,
+      "raw": "{\"operation\": \"inside\", \"target\": \"hospital\", \"reference_type\": \"place\", \"reference_name\": \"Erode\", \"district\": \"Erode\", \"state\": null, \"distance_km\": null, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "inside",
+        "target": "hospital",
+        "reference_type": "place",
+        "reference_name": "Erode",
+        "district": "Erode",
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "en2",
+      "lang": "English",
+      "question": "Find pharmacies within 2 km of Madurai railway station",
+      "elapsed_s": 2.26,
+      "raw": "{\"operation\": \"nearby\", \"target\": \"pharmacy\", \"reference_type\": \"place\", \"reference_name\": \"Madurai railway station\", \"district\": null, \"state\": null, \"distance_km\": 2, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "nearby",
+        "target": "pharmacy",
+        "reference_type": "place",
+        "reference_name": "Madurai railway station",
+        "district": null,
+        "state": null,
+        "distance_km": 2.0,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "en3",
+      "lang": "English",
+      "question": "How many colleges are in Coimbatore?",
+      "elapsed_s": 2.18,
+      "raw": "{\"operation\": \"count\", \"target\": \"college\", \"reference_type\": \"place\", \"reference_name\": \"Coimbatore\", \"district\": null, \"state\": null, \"distance_km\": null, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "count",
+        "target": "college",
+        "reference_type": "place",
+        "reference_name": "Coimbatore",
+        "district": null,
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "en4",
+      "lang": "English",
+      "question": "Hospitals near the Kaveri river",
+      "elapsed_s": 2.14,
+      "raw": "{\"operation\": \"nearby\", \"target\": \"hospital\", \"reference_type\": \"river\", \"reference_name\": \"Kaveri\", \"district\": null, \"state\": null, \"distance_km\": null, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "nearby",
+        "target": "hospital",
+        "reference_type": "river",
+        "reference_name": "Kaveri",
+        "district": null,
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "ta1",
+      "lang": "Tamil",
+      "question": "ஈரோடு மாவட்டத்தில் உள்ள மருத்துவமனைகளைக் காட்டு",
+      "elapsed_s": 2.46,
+      "raw": "{\"operation\": \"inside\", \"target\": \"hospital\", \"reference_type\": \"area\", \"reference_name\": \"ईरोடு மாவட்டம்\", \"district\": null, \"state\": null, \"distance_km\": null, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "inside",
+        "target": "hospital",
+        "reference_type": "area",
+        "reference_name": "ईरोடு மாவட்டம்",
+        "district": null,
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "ta2",
+      "lang": "Tamil",
+      "question": "சேலம் அருகில் 3 கிமீ தொலைவில் உள்ள மருந்தகங்கள் எவை?",
+      "elapsed_s": 2.34,
+      "raw": "{\"operation\": \"nearby\", \"target\": \"tree\", \"reference_type\": \"place\", \"reference_name\": \"சேலம்\", \"district\": null, \"state\": null, \"distance_km\": 3, \"needs_clarification\": false, \"clarification_question\": null}",
+      "error": "Invalid JSON: 1 validation error for ParsedQuery\ntarget\n  Input should be 'hospital', 'clinic', 'school', 'college', 'pharmacy' or 'ATM' [type=literal_error, input_value='tree', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
+    },
+    {
+      "id": "ta3",
+      "lang": "Tamil",
+      "question": "மதுரையில் எத்தனை பள்ளிகள் உள்ளன?",
+      "elapsed_s": 2.17,
+      "raw": "{\"operation\": \"count\", \"target\": \"school\", \"reference_type\": \"place\", \"reference_name\": \"madurai\", \"district\": null, \"state\": null, \"distance_km\": null, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "count",
+        "target": "school",
+        "reference_type": "place",
+        "reference_name": "madurai",
+        "district": null,
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "ta4",
+      "lang": "Tamil",
+      "question": "காவிரி ஆற்றின் அருகில் உள்ள மருத்துவமனைகள்",
+      "elapsed_s": 2.28,
+      "raw": "{\"operation\": \"nearby\", \"target\": \"hospital\", \"reference_type\": \"river\", \"reference_name\": \"காவிரி\", \"district\": null, \"state\": null, \"distance_km\": null, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "nearby",
+        "target": "hospital",
+        "reference_type": "river",
+        "reference_name": "காவிரி",
+        "district": null,
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "tg1",
+      "lang": "Tanglish",
+      "question": "Erode la irukura hospitals kaatu",
+      "elapsed_s": 2.2,
+      "raw": "{\"operation\": \"nearby\", \"target\": \"hospital\", \"reference_type\": \"area\", \"reference_name\": \"Erode\", \"district\": null, \"state\": null, \"distance_km\": null, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "nearby",
+        "target": "hospital",
+        "reference_type": "area",
+        "reference_name": "Erode",
+        "district": null,
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "tg2",
+      "lang": "Tanglish",
+      "question": "Coimbatore bus stand kitta 2 km la ATM enga iruku?",
+      "elapsed_s": 2.33,
+      "raw": "{\"operation\": \"nearby\", \"target\": \"ATM\", \"reference_type\": \"place\", \"reference_name\": \"Coimbatore bus stand\", \"district\": null, \"state\": null, \"distance_km\": 2, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "nearby",
+        "target": "ATM",
+        "reference_type": "place",
+        "reference_name": "Coimbatore bus stand",
+        "district": null,
+        "state": null,
+        "distance_km": 2.0,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "tg3",
+      "lang": "Tanglish",
+      "question": "Trichy la evlo colleges iruku?",
+      "elapsed_s": 2.22,
+      "raw": "{\"operation\": \"nearby\", \"target\": \"college\", \"reference_type\": \"place\", \"reference_name\": \"Trichy\", \"district\": null, \"state\": null, \"distance_km\": null, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "nearby",
+        "target": "college",
+        "reference_type": "place",
+        "reference_name": "Trichy",
+        "district": null,
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "tg4",
+      "lang": "Tanglish",
+      "question": "Erode la river pakkathula irukura hospitals kaatu",
+      "elapsed_s": 2.75,
+      "raw": "{\"operation\": \"nearby\", \"target\": \"hospital\", \"reference_type\": \"river\", \"reference_name\": \"Pakkathula\", \"district\": \"Erode\", \"state\": null, \"distance_km\": null, \"needs_clarification\": true, \"clarification_question\": \"How far from the river Pakkathula do you want to find the hospital?\"}",
+      "parsed": {
+        "operation": "nearby",
+        "target": "hospital",
+        "reference_type": "river",
+        "reference_name": "Pakkathula",
+        "district": "Erode",
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": true,
+        "clarification_question": "How far from the river Pakkathula do you want to find the hospital?"
+      }
+    },
+    {
+      "id": "hi1",
+      "lang": "Hindi",
+      "question": "जयपुर जिले में अस्पताल दिखाओ",
+      "elapsed_s": 2.43,
+      "raw": "{\"operation\": \"nearby\", \"target\": \"hospital\", \"reference_type\": \"place\", \"reference_name\": \"जयपुर\", \"district\": \"जयपुर\", \"state\": null, \"distance_km\": null, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "nearby",
+        "target": "hospital",
+        "reference_type": "place",
+        "reference_name": "जयपुर",
+        "district": "जयपुर",
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "hi2",
+      "lang": "Hindi",
+      "question": "पुणे रेलवे स्टेशन के पास 2 किमी में फार्मेसी कहाँ है?",
+      "elapsed_s": 2.62,
+      "raw": "{\"operation\": \"nearby\", \"target\": \"pharmacy\", \"reference_type\": \"place\", \"reference_name\": \"पुणे रेलवे स्टेशन\", \"district\": null, \"state\": null, \"distance_km\": 2, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "nearby",
+        "target": "pharmacy",
+        "reference_type": "place",
+        "reference_name": "पुणे रेलवे स्टेशन",
+        "district": null,
+        "state": null,
+        "distance_km": 2.0,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "hi3",
+      "lang": "Hindi",
+      "question": "भोपाल में कितने स्कूल हैं?",
+      "elapsed_s": 2.24,
+      "raw": "{\"operation\": \"count\", \"target\": \"school\", \"reference_type\": \"place\", \"reference_name\": \"bhopal\", \"district\": null, \"state\": null, \"distance_km\": null, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "count",
+        "target": "school",
+        "reference_type": "place",
+        "reference_name": "bhopal",
+        "district": null,
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "hi4",
+      "lang": "Hindi",
+      "question": "लखनऊ में सबसे नजदीकी एटीएम कौन सा है?",
+      "elapsed_s": 2.34,
+      "raw": "{\"operation\": \"nearest\", \"target\": \"ATM\", \"reference_type\": \"place\", \"reference_name\": \"लखनऊ\", \"district\": null, \"state\": null, \"distance_km\": null, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "nearest",
+        "target": "ATM",
+        "reference_type": "place",
+        "reference_name": "लखनऊ",
+        "district": null,
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "hg1",
+      "lang": "Hinglish",
+      "question": "Indore mein kitne clinics hain?",
+      "elapsed_s": 2.18,
+      "raw": "{\"operation\": \"count\", \"target\": \"clinic\", \"reference_type\": \"place\", \"reference_name\": \"Indore\", \"district\": null, \"state\": null, \"distance_km\": null, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "count",
+        "target": "clinic",
+        "reference_type": "place",
+        "reference_name": "Indore",
+        "district": null,
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "hg2",
+      "lang": "Hinglish",
+      "question": "Nagpur ke paas 5 km mein hospitals dikhao",
+      "elapsed_s": 2.33,
+      "raw": "{\"operation\": \"nearby\", \"target\": \"hospital\", \"reference_type\": \"place\", \"reference_name\": \"Nagpur\", \"district\": null, \"state\": null, \"distance_km\": 5, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "nearby",
+        "target": "hospital",
+        "reference_type": "place",
+        "reference_name": "Nagpur",
+        "district": null,
+        "state": null,
+        "distance_km": 5.0,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "hg3",
+      "lang": "Hinglish",
+      "question": "Ganga river ke paas schools dikhao",
+      "elapsed_s": 2.25,
+      "raw": "{\"operation\": \"nearby\", \"target\": \"school\", \"reference_type\": \"river\", \"reference_name\": \"Ganga\", \"district\": null, \"state\": null, \"distance_km\": null, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "nearby",
+        "target": "school",
+        "reference_type": "river",
+        "reference_name": "Ganga",
+        "district": null,
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    },
+    {
+      "id": "hg4",
+      "lang": "Hinglish",
+      "question": "Mysore palace ke sabse close ATM kaunsa hai?",
+      "elapsed_s": 2.27,
+      "raw": "{\"operation\": \"nearest\", \"target\": \"ATM\", \"reference_type\": \"place\", \"reference_name\": \"Mysore palace\", \"district\": null, \"state\": null, \"distance_km\": null, \"needs_clarification\": false, \"clarification_question\": null}",
+      "parsed": {
+        "operation": "nearest",
+        "target": "ATM",
+        "reference_type": "place",
+        "reference_name": "Mysore palace",
+        "district": null,
+        "state": null,
+        "distance_km": null,
+        "needs_clarification": false,
+        "clarification_question": null
+      }
+    }
+  ]
+}

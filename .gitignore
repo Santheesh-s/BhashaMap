@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables
+.env
+
+# Cached Overpass API responses (generated at runtime)
+cache/*.json
+
+# Evaluation outputs / temporary files
+*.log

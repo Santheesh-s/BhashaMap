@@ -31,7 +31,7 @@ MAP_SQL/
 py -3.11 -m venv .venv
 
 # 2. Activate it
-.\.venv\Scripts\Activate.ps1
+.venv\Scripts\activate
 
 # 3. Install dependencies
 pip install -r requirements.txt
